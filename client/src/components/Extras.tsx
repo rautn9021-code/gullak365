@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { getToken } from '../utils/api';
 import PasswordInput from './PasswordInput';
 
-async function call(path: string, method = 'GET', body?: object) {
+export async function call(path: string, method = 'GET', body?: object) {
   const res = await fetch(`/api${path}`, { method, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken() ?? ''}` }, body: body && JSON.stringify(body) });
   const json = await res.json().catch(() => ({ error: 'Server error' }));
   if (!res.ok) throw new Error(json.error ?? 'Server error');
@@ -17,7 +17,7 @@ export function Ticker() {
   useEffect(() => { call('/leaderboard').then((r) => setTop(r.top)).catch(() => undefined); }, []);
   const names = top.map((p, i) => `${i + 1}. ${p.name}${p.name === me() ? ' (You)' : ''}, ${p.streak} day streak, ₹XXX`).join('   •   ');
   return (
-    <a href="#top" className="ticker mx-auto mt-3 block max-w-lg overflow-hidden whitespace-nowrap rounded-full border border-orange-300 bg-orange-50 py-2 text-sm font-bold">
+    <a href="#champions" className="ticker mx-auto mt-3 block max-w-lg overflow-hidden whitespace-nowrap rounded-full border border-orange-300 bg-orange-50 py-2 text-sm font-bold">
       <span>🪁 See leaderboard → {names || 'Be the first on the board'}</span>
     </a>
   );

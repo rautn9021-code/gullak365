@@ -23,7 +23,7 @@ export default defineConfig({
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { navigateFallbackDenylist: [/^\/api/], globPatterns: ['**/*.{js,css,html,png,woff2}'] },
+      workbox: { importScripts: ['push-sw.js'], navigateFallbackDenylist: [/^\/api/], globPatterns: ['**/*.{js,css,html,png,woff2}'] },
     }),
   ],
 });

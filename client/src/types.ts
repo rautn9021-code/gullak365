@@ -1,5 +1,5 @@
 export type Mode = 'starter' | 'steady' | 'ladder' | 'custom';
-export interface Entry { amount: number; note?: string; loggedAt: string }
+export interface Entry { amount: number; note?: string; loggedAt: string; physicalConfirmed?: boolean }
 export interface AppData {
   version: 1;
   name: string;

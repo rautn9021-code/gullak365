@@ -25,11 +25,11 @@ test('register, log today, read from a second login, block backfill', async () =
   assert.equal(reg.status, 201);
   assert.equal((await call('POST', '/auth/register', account)).status, 409);
   const date = process.env.START_DATE!;
-  assert.equal((await call('PUT', '/entries/today', { date, amount: 25 }, reg.body.token)).status, 200);
-  assert.equal((await call('PUT', '/entries/today', { date, amount: 40 }, reg.body.token)).status, 200);
+  assert.equal((await call('PUT', '/entries/today', { date, amount: 25, physicalConfirmed: true }, reg.body.token)).status, 200);
+  assert.equal((await call('PUT', '/entries/today', { date, amount: 40, physicalConfirmed: true }, reg.body.token)).status, 409);
   assert.equal((await call('PUT', '/entries/today', { date: '2000-01-01', amount: 1 }, reg.body.token)).status, 422);
   const login = await call('POST', '/auth/login', account);
-  assert.equal((await call('GET', '/me', undefined, login.body.token)).body.data.entries[date].amount, 40);
+  assert.equal((await call('GET', '/me', undefined, login.body.token)).body.data.entries[date].amount, 25);
   await call('POST', '/auth/logout', {}, login.body.token);
   assert.equal((await call('GET', '/me', undefined, login.body.token)).status, 401);
 });

@@ -54,11 +54,11 @@ extraRouter.put('/account', limiter, requireAuth, route(async (req, res) => {
 
 extraRouter.get('/leaderboard', route(async (_req, res) => {
   const now = today();
-  const rows: { username: string; entry_date: string }[] = await db('entries')
-    .join('users', 'users.id', 'entries.user_id').where('users.on_board', true)
-    .where('entry_date', '>=', addDays(now, -365)).select('username', 'entry_date');
+  const rows: { username: string; log_date: string }[] = await db('daily_logs')
+    .join('users', 'users.id', 'daily_logs.user_id').where('users.on_board', true)
+    .where('log_date', '>=', addDays(now, -365)).select('username', 'log_date');
   const dates = new Map<string, Set<string>>();
-  for (const r of rows) dates.set(r.username, (dates.get(r.username) ?? new Set()).add(r.entry_date));
+  for (const r of rows) dates.set(r.username, (dates.get(r.username) ?? new Set()).add(r.log_date));
   const top = [...dates].map(([name, set]) => {
     let day = set.has(now) ? now : addDays(now, -1);
     let streak = 0;

@@ -43,11 +43,11 @@ export default function App() {
   if (!data) return <main className={shell}><Onboarding onStart={update} /></main>;
 
   const stats = getStats(data, today);
-  const openToday = () => stats.active && setLogDate(today);
+  const openToday = () => stats.active && !data.entries[today] && setLogDate(today);
   // Re-read the clock at save time so a modal left open past midnight cannot backfill.
   const saveEntry = async (entry: Entry) => {
     try {
-      update(await api('log', { date: logDate, amount: entry.amount, note: entry.note }));
+      update(await api('log', { date: logDate, amount: entry.amount, note: entry.note, physicalConfirmed: entry.physicalConfirmed }));
       return true;
     } catch (e) {
       setMessage((e as Error).message);
@@ -68,8 +68,8 @@ export default function App() {
           ))}
         </dl>
       </header>
-      <button className="btn w-full" disabled={!stats.active} onClick={openToday}>
-        {stats.index < 0 ? `Day 1 opens ${pretty(data.startDate)}` : !stats.active ? 'Challenge complete' : data.entries[today] ? "Update today's amount" : 'Log today'}
+      <button className="btn w-full" disabled={!stats.active || !!data.entries[today]} onClick={openToday}>
+        {stats.index < 0 ? `Day 1 opens ${pretty(data.startDate)}` : !stats.active ? 'Challenge complete' : data.entries[today] ? 'Sealed for today 🔒' : 'Log today'}
       </button>
       <Grid365 data={data} stats={stats} today={today} onToday={openToday} />
       <ShareCard logged={stats.keys.map((k) => !!data.entries[k])} name={data.name} day={stats.day} streak={stats.streak} total={stats.total} />

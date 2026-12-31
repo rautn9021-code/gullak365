@@ -1,8 +1,19 @@
 import { useEffect, useState } from 'react';
 import App from '../App';
-import { Account, Board, Password, Ticker } from './Extras';
+import { Account, Password, Ticker } from './Extras';
+import Champions from './Champions';
+import Circles from './Circles';
+import Reminders from './Reminders';
 
-const PAGES = [['', 'My gullak'], ['about', 'What is it?'], ['how', 'How to use'], ['dream', 'Calculator'], ['account', 'Account']] as const;
+// Invite links arrive as /join/CODE: remember the code until the person is logged in.
+const invite = location.pathname.match(/^\/join\/([\w-]+)/);
+if (invite) {
+  localStorage.setItem('gullak365:invite', invite[1]);
+  history.replaceState(null, '', '/#circles');
+}
+if (localStorage.getItem('gullak365:hideTotal') !== 'off') document.body.classList.add('hide-total');
+
+const PAGES = [['', 'My gullak'], ['about', 'What is it?'], ['how', 'How to use'], ['dream', 'Calculator'], ['champions', 'Champions'], ['circles', 'Circles'], ['account', 'Account']] as const;
 
 const STEPS = [
   ['Create your account', 'Pick a username, a password and a challenge. Add your email on the Account tab so you can reset your password.'],
@@ -32,7 +43,7 @@ export default function Site() {
     return () => removeEventListener('hashchange', change);
   }, []);
 
-  const home = !['about', 'how', 'dream', 'top', 'account', 'forgot'].includes(page) && !page.startsWith('reset/');
+  const home = !['about', 'how', 'dream', 'champions', 'circles', 'account', 'forgot'].includes(page) && !page.startsWith('reset/');
 
   return (
     <>
@@ -49,8 +60,10 @@ export default function Site() {
 
       <div hidden={!home}><App /></div>
 
-      {page === 'top' && <Board />}
-      {page === 'account' && <Account />}
+      {page === 'champions' && <Champions />}
+      {page === 'circles' && <Circles />}
+      {page === 'account' && <><Account /><Reminders /></>}
+      <style>{'.hide-total main header p.text-5xl { filter: blur(14px); user-select: none; }'}</style>
       {page === 'forgot' && <Password />}
       {page.startsWith('reset/') && <Password key={page} token={page.slice(6)} />}
 
