@@ -10,7 +10,7 @@ export default function ShareCard({ name, day, streak, total, logged }: Props) {
   const card = useRef<HTMLDivElement>(null);
   const [reveal, setReveal] = useState(false);
   const [status, setStatus] = useState('');
-  const hook = reveal ? 'Here’s what’s in my gullak' : 'Guess what’s in my gullak?';
+  const hook = 'I’ve started. When will you?';
   // The address the QR opens. Set VITE_PUBLIC_URL to override the current site.
   const url: string = import.meta.env.VITE_PUBLIC_URL || location.origin;
   const isLocal = /\/\/(localhost|127\.|192\.168\.)/.test(url);
@@ -20,7 +20,8 @@ export default function ShareCard({ name, day, streak, total, logged }: Props) {
   }, [url]);
   const text = [
     hook,
-    reveal ? `Saved: ${inr(total)}` : 'The amount stays secret.',
+    'I’m saving a little money every day for 365 days.',
+    reveal ? `Saved so far: ${inr(total)}` : 'Guess my total so far and reply!',
     `Day ${day} of 365, streak: ${streak}`,
     isLocal ? 'Want to start your own? Ask me!' : `Want to start your own? ${url}`,
   ].filter(Boolean).join('\n');
@@ -52,10 +53,11 @@ export default function ShareCard({ name, day, streak, total, logged }: Props) {
     <section className="space-y-3">
       <div className="mx-auto max-w-sm">
       <div ref={card} className="overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-950 via-purple-900 to-rose-800 p-6 text-center text-white">
-        <p className="break-words font-bold text-amber-300">{name}’s secret stash</p>
+        <p className="break-words font-bold text-amber-300">{name} is on a 365-day saving challenge</p>
         <h3 className="mt-1 text-4xl font-bold leading-tight">{hook}</h3>
+        <p className="mt-2 text-rose-100">A gullak is a piggy bank. I put money aside daily and track it here.</p>
 
-        <svg viewBox="0 0 200 208" className="mx-auto my-3 w-52" aria-hidden="true">
+        <svg viewBox="0 0 200 208" className="mx-auto my-2 w-36" aria-hidden="true">
           <circle cx="100" cy="112" r="92" fill="#fbbf24" opacity=".15" />
           <ellipse cx="100" cy="118" rx="72" ry="64" fill="#c2643f" />
           <rect x="66" y="42" width="68" height="28" rx="10" fill="#d97b52" />
@@ -70,6 +72,7 @@ export default function ShareCard({ name, day, streak, total, logged }: Props) {
         <p className="break-words rounded-2xl border-2 border-dashed border-amber-300 py-2 text-4xl font-bold text-amber-300">
           {reveal ? inr(total) : '₹ • • • •'}
         </p>
+        <p className="mt-1 text-sm">{reveal ? 'saved so far' : 'Guess my total. Reply with your number!'}</p>
 
         <div className="my-4 flex flex-wrap justify-center gap-[2px]">
           {logged.map((done, i) => (
@@ -78,12 +81,22 @@ export default function ShareCard({ name, day, streak, total, logged }: Props) {
         </div>
 
         <p className="text-xl font-bold">Day {day} of 365, streak {streak} 🔥</p>
-        <p className="mt-1 text-sm text-rose-100">{365 - day} days to go. Can you keep up?</p>
+        <div className="mt-4 rounded-2xl bg-white/10 p-3">
+          <p className="font-bold">What could your year look like?</p>
+          <div className="mt-2 grid grid-cols-3 gap-1 text-xs">
+            {[['₹10 a day', 3650], ['₹50 a day', 18250], ['₹1, ₹2 … ₹365', 66795]].map(([plan, sum]) => (
+              <div key={plan}>
+                <p>{plan}</p>
+                <p className="text-base font-bold text-amber-300">₹{Number(sum).toLocaleString('en-IN')}</p>
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="mt-4 flex items-center gap-3 rounded-2xl bg-white p-3 text-left text-indigo-950">
           {qr && <img src={qr} alt="QR code to join Gullak365" className="h-28 w-28 shrink-0" />}
           <div>
-            <p className="text-lg font-bold leading-tight">Want to start your own?</p>
-            <p className="mt-1 text-sm leading-tight">Scan to join, or ask me what this is.</p>
+            <p className="text-lg font-bold leading-tight">Start your gullak</p>
+            <p className="mt-1 text-sm leading-tight">Scan to join. No bank link, no UPI, no payments. Your money stays with you.</p>
             <p className="mt-1 font-bold text-rose-700">Gullak365</p>
           </div>
         </div>
