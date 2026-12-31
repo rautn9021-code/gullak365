@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Eye, EyeOff, Share2 } from 'lucide-react';
 import { toPng } from 'html-to-image';
+import QRCode from 'qrcode';
 import { inr } from '../utils/dates';
 
 interface Props { name: string; day: number; streak: number; total: number; logged: boolean[] }
@@ -10,12 +11,18 @@ export default function ShareCard({ name, day, streak, total, logged }: Props) {
   const [reveal, setReveal] = useState(false);
   const [status, setStatus] = useState('');
   const hook = reveal ? 'Here’s what’s in my gullak' : 'Guess what’s in my gullak?';
-  const link = location.hostname === 'localhost' ? '' : location.host;
+  // The address the QR opens. Set VITE_PUBLIC_URL to override the current site.
+  const url: string = import.meta.env.VITE_PUBLIC_URL || location.origin;
+  const isLocal = /\/\/(localhost|127\.|192\.168\.)/.test(url);
+  const [qr, setQr] = useState('');
+  useEffect(() => {
+    QRCode.toDataURL(url, { width: 360, margin: 2 }).then(setQr).catch(() => setQr(''));
+  }, [url]);
   const text = [
     hook,
     reveal ? `Saved: ${inr(total)}` : 'The amount stays secret.',
     `Day ${day} of 365, streak: ${streak}`,
-    link,
+    isLocal ? 'Want to start your own? Ask me!' : `Want to start your own? ${url}`,
   ].filter(Boolean).join('\n');
 
   const download = async () => {
@@ -43,11 +50,12 @@ export default function ShareCard({ name, day, streak, total, logged }: Props) {
 
   return (
     <section className="space-y-3">
-      <div ref={card} className="mx-auto max-w-sm overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-950 via-purple-900 to-rose-800 p-6 text-center text-white">
+      <div className="mx-auto max-w-sm">
+      <div ref={card} className="overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-950 via-purple-900 to-rose-800 p-6 text-center text-white">
         <p className="break-words font-bold text-amber-300">{name}’s secret stash</p>
         <h3 className="mt-1 text-4xl font-bold leading-tight">{hook}</h3>
 
-        <svg viewBox="0 0 200 190" className="mx-auto my-3 w-52" aria-hidden="true">
+        <svg viewBox="0 0 200 208" className="mx-auto my-3 w-52" aria-hidden="true">
           <circle cx="100" cy="112" r="92" fill="#fbbf24" opacity=".15" />
           <ellipse cx="100" cy="118" rx="72" ry="64" fill="#c2643f" />
           <rect x="66" y="42" width="68" height="28" rx="10" fill="#d97b52" />
@@ -71,8 +79,17 @@ export default function ShareCard({ name, day, streak, total, logged }: Props) {
 
         <p className="text-xl font-bold">Day {day} of 365, streak {streak} 🔥</p>
         <p className="mt-1 text-sm text-rose-100">{365 - day} days to go. Can you keep up?</p>
-        <p className="mt-3 font-bold">{link || 'Gullak365'}</p>
+        <div className="mt-4 flex items-center gap-3 rounded-2xl bg-white p-3 text-left text-indigo-950">
+          {qr && <img src={qr} alt="QR code to join Gullak365" className="h-28 w-28 shrink-0" />}
+          <div>
+            <p className="text-lg font-bold leading-tight">Want to start your own?</p>
+            <p className="mt-1 text-sm leading-tight">Scan to join, or ask me what this is.</p>
+            <p className="mt-1 font-bold text-rose-700">Gullak365</p>
+          </div>
+        </div>
       </div>
+      </div>
+      {isLocal && <p className="text-sm text-amber-700">Test QR: it opens only on this computer until the app is online.</p>}
 
       <button className="btn-alt w-full" onClick={() => setReveal(!reveal)}>
         {reveal ? <EyeOff size={18} /> : <Eye size={18} />}{reveal ? 'Hide amount' : 'Show amount'}
