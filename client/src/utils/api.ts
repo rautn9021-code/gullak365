@@ -1,8 +1,9 @@
 import type { AppData } from '../types';
 
 const TOKEN = 'gullak365:token';
-export const getToken = () => localStorage.getItem(TOKEN);
-export const clearSession = () => { localStorage.removeItem(TOKEN); localStorage.removeItem('gullak365:v1'); };
+export const getToken = () => localStorage.getItem(TOKEN) ?? sessionStorage.getItem(TOKEN);
+export const setRemember = (on: boolean) => localStorage.setItem('gullak365:remember', on ? 'on' : 'off');
+export const clearSession = () => { localStorage.removeItem(TOKEN); sessionStorage.removeItem(TOKEN); localStorage.removeItem('gullak365:v1'); };
 
 const routes = {
   register: ['POST', '/api/auth/register'],
@@ -22,6 +23,6 @@ export async function api(action: keyof typeof routes, body: object = {}): Promi
   const json = await res.json().catch(() => ({ error: 'Server error. Is the API running?' }));
   if (res.status === 401 && getToken()) { clearSession(); location.reload(); }
   if (!res.ok) throw new Error(json.error ?? 'Server error');
-  if (json.token) localStorage.setItem(TOKEN, json.token);
+  if (json.token) (localStorage.getItem('gullak365:remember') === 'off' ? sessionStorage : localStorage).setItem(TOKEN, json.token);
   return json.data;
 }
