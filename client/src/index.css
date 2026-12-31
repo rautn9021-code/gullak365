@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply bg-slate-50 text-slate-900 font-sans; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+@layer components {
+  .btn { @apply flex items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-3 font-bold text-white disabled:opacity-40; }
+  .btn-alt { @apply flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 font-bold; }
+  .field { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-lg; }
+}
