@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MODES, type AppData, type Mode } from '../types';
 import { api } from '../utils/api';
+import PasswordInput from './PasswordInput';
 
 export default function Onboarding({ onStart }: { onStart: (d: AppData) => void }) {
   const [isNew, setNew] = useState(true);
@@ -30,7 +31,7 @@ export default function Onboarding({ onStart }: { onStart: (d: AppData) => void 
         </label>
       )}
       <label className="block">Password (8 or more characters)
-        <input className="field" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} />
       </label>
       {isNew && (
         <select aria-label="Challenge" className="field" value={mode} onChange={(e) => setMode(e.target.value as Mode)}>

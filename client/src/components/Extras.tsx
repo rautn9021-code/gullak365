@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getToken } from '../utils/api';
+import PasswordInput from './PasswordInput';
 
 async function call(path: string, method = 'GET', body?: object) {
   const res = await fetch(`/api${path}`, { method, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken() ?? ''}` }, body: body && JSON.stringify(body) });
@@ -62,14 +63,14 @@ export function Account() {
       <h1 className="text-3xl font-bold">Account</h1>
       <label className="block">Email for password reset<input type="email" className="field" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
       <label className="flex gap-2"><input type="checkbox" checked={onBoard} onChange={(e) => setOnBoard(e.target.checked)} />Show my username and streak on the public leaderboard</label>
-      <label className="block">Your password, to confirm<input type="password" className="field" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+      <label className="block">Your password, to confirm<PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} /></label>
       <button className="btn w-full" onClick={save}>Save</button>
       <p aria-live="polite">{message}</p>
     </section>
     <section className="space-y-3">
       <h2 className="text-2xl font-bold">Change password</h2>
-      <label className="block">Old password<input type="password" className="field" value={oldPassword} onChange={(e) => setOld(e.target.value)} /></label>
-      <label className="block">New password<input type="password" className="field" value={newPassword} onChange={(e) => setNew(e.target.value)} /></label>
+      <label className="block">Old password<PasswordInput value={oldPassword} onChange={(e) => setOld(e.target.value)} /></label>
+      <label className="block">New password<PasswordInput value={newPassword} onChange={(e) => setNew(e.target.value)} /></label>
       <button className="btn w-full" onClick={change}>Change password</button>
       <p aria-live="polite">{changed}</p>
     </section></main>
@@ -84,7 +85,7 @@ export function Password({ token }: { token?: string }) {
   return (
     <main className={wrap}><section className="space-y-3">
       <h1 className="text-3xl font-bold">{token ? 'Set a new password' : 'Forgot password'}</h1>
-      <label className="block">{token ? 'New password' : 'Username or email'}<input className="field" type={token ? 'password' : 'text'} value={value} onChange={(e) => setValue(e.target.value)} /></label>
+      <label className="block">{token ? 'New password' : 'Username or email'}{token ? <PasswordInput value={value} onChange={(e) => setValue(e.target.value)} /> : <input className="field" value={value} onChange={(e) => setValue(e.target.value)} />}</label>
       <button className="btn w-full" onClick={send}>{token ? 'Change password' : 'Email me a reset link'}</button>
       <p aria-live="polite">{message}</p>
       <a href="#" className="underline">Back to log in</a>
