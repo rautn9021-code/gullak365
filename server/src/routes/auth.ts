@@ -13,7 +13,7 @@ const credentials = z.object({
   username: z.string().trim().regex(/^\w{3,24}$/, 'Username: 3 to 24 letters, numbers or _'),
   password: z.string().min(8, 'Password needs at least 8 characters').max(72, 'Password is too long'),
 });
-const registration = credentials.extend({ mode: z.enum(['starter', 'steady', 'ladder', 'custom']) });
+const registration = credentials.extend({ mode: z.enum(['starter', 'steady', 'ladder', 'custom']), email: z.union([z.literal(''), z.string().email('Enter a valid email').max(190)]).optional() });
 
 async function startSession(userId: number) {
   const token = randomBytes(32).toString('hex');
@@ -25,9 +25,9 @@ export const authRouter = Router();
 const limiter = rateLimit({ windowMs: 15 * 60_000, limit: 30, message: { error: 'Too many attempts. Try again later.' } });
 
 authRouter.post('/register', limiter, route(async (req, res) => {
-  const { username, password, mode } = registration.parse(req.body);
+  const { username, password, mode, email } = registration.parse(req.body);
   try {
-    const [id] = await db('users').insert({ username, mode, password_hash: await bcrypt.hash(password, 12), start_date: config.startDate });
+    const [id] = await db('users').insert({ username, mode, email: email || null, password_hash: await bcrypt.hash(password, 12), start_date: config.startDate });
     res.status(201).json(await startSession(id));
   } catch (e) {
     if ((e as { code?: string }).code === 'ER_DUP_ENTRY') throw new HttpError(409, 'Username is taken');

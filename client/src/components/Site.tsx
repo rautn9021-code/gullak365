@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import App from '../App';
+import { Account, Board, Password, Ticker } from './Extras';
 
-const PAGES = [['', 'My gullak'], ['about', 'What is it?'], ['how', 'How to use'], ['dream', 'Calculator']] as const;
+const PAGES = [['', 'My gullak'], ['about', 'What is it?'], ['how', 'How to use'], ['dream', 'Calculator'], ['account', 'Account']] as const;
 
 const STEPS = [
-  ['Create your account', 'Pick a username, a password and a challenge. Keep the password safe, as there is no reset yet.'],
+  ['Create your account', 'Pick a username, a password and a challenge. Add your email on the Account tab so you can reset your password.'],
   ['Put money aside', 'Use a real gullak, a jar or an envelope. The app never touches your money.'],
   ['Log it the same day', 'Only today can be logged, until midnight India time. Saved nothing? Log ₹0 as an Honest Rest Day.'],
   ['Watch your year fill up', 'Each logged day turns a square green and builds your streak.'],
@@ -31,7 +32,7 @@ export default function Site() {
     return () => removeEventListener('hashchange', change);
   }, []);
 
-  const home = !['about', 'how', 'dream'].includes(page);
+  const home = !['about', 'how', 'dream', 'top', 'account', 'forgot'].includes(page) && !page.startsWith('reset/');
 
   return (
     <>
@@ -44,7 +45,14 @@ export default function Site() {
         ))}
       </nav>
 
+      {home && <Ticker />}
+
       <div hidden={!home}><App /></div>
+
+      {page === 'top' && <Board />}
+      {page === 'account' && <Account />}
+      {page === 'forgot' && <Password />}
+      {page.startsWith('reset/') && <Password key={page} token={page.slice(6)} />}
 
       {page === 'about' && (
         <main className="mx-auto max-w-lg space-y-4 p-4">

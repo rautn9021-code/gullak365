@@ -1,21 +1,30 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { @apply bg-slate-50 text-slate-900 font-sans; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+
 @layer components {
-  .btn { @apply flex items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-3 font-bold text-white disabled:opacity-40; }
-  .btn-alt { @apply flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 font-bold; }
-  .field { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-lg; }
+  .btn { @apply flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-bold transition active:scale-95 disabled:opacity-40; background: #ea580c; color: #fff; }
+  .btn-alt { @apply flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-3 font-bold; }
+  .field { @apply w-full rounded-2xl border border-slate-300 bg-white px-3 py-3 text-lg outline-none; }
+  .field:focus { border-color: #ea580c; }
 }
 
-/* Theme: midnight and gold */
-body { min-height: 100vh; background: radial-gradient(circle at 50% 0, #312a4a 0, #0f172a 55%) fixed #0f172a; }
-main > header, main > section, main > div:not(.fixed) {
-  @apply rounded-3xl p-5 shadow-xl shadow-black/40;
-  background: #fffdf7;
+:root { color-scheme: light; }
+/* Kite festival: January sky */
+body {
+  @apply font-sans text-slate-900;
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27300%27%3E%3Cg%20transform%3D%27translate%2855%2060%29%20rotate%28-20%29%27%3E%3Cpath%20d%3D%27M0-34L26%200L0%2034L-26%200Z%27%20fill%3D%27%23f97316%27/%3E%3Cpath%20d%3D%27M0-34L26%200L0%2034Z%27%20fill%3D%27%23fb923c%27/%3E%3Cpath%20d%3D%27M0%2034q-14%2022%204%2040t-2%2042%27%20fill%3D%27none%27%20stroke%3D%27%2394a3b8%27%20stroke-width%3D%271.5%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28120%20185%29%20rotate%2815%29%27%3E%3Cpath%20d%3D%27M0-34L26%200L0%2034L-26%200Z%27%20fill%3D%27%2322c55e%27/%3E%3Cpath%20d%3D%27M0-34L26%200L0%2034Z%27%20fill%3D%27%234ade80%27/%3E%3Cpath%20d%3D%27M0%2034q-14%2022%204%2040t-2%2042%27%20fill%3D%27none%27%20stroke%3D%27%2394a3b8%27%20stroke-width%3D%271.5%27/%3E%3C/g%3E%3C/svg%3E") left top no-repeat fixed, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27300%27%3E%3Cg%20transform%3D%27translate%28115%2070%29%20rotate%2822%29%27%3E%3Cpath%20d%3D%27M0-34L26%200L0%2034L-26%200Z%27%20fill%3D%27%23ec4899%27/%3E%3Cpath%20d%3D%27M0-34L26%200L0%2034Z%27%20fill%3D%27%23f472b6%27/%3E%3Cpath%20d%3D%27M0%2034q-14%2022%204%2040t-2%2042%27%20fill%3D%27none%27%20stroke%3D%27%2394a3b8%27%20stroke-width%3D%271.5%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2860%20200%29%20rotate%28-14%29%27%3E%3Cpath%20d%3D%27M0-34L26%200L0%2034L-26%200Z%27%20fill%3D%27%23eab308%27/%3E%3Cpath%20d%3D%27M0-34L26%200L0%2034Z%27%20fill%3D%27%23facc15%27/%3E%3Cpath%20d%3D%27M0%2034q-14%2022%204%2040t-2%2042%27%20fill%3D%27none%27%20stroke%3D%27%2394a3b8%27%20stroke-width%3D%271.5%27/%3E%3C/g%3E%3C/svg%3E") right top no-repeat fixed, linear-gradient(#bae6fd, #f0f9ff 40rem, #fff) fixed;
 }
-main > header { @apply border-t-4 border-amber-400 text-center; }
-main > header p.text-5xl { @apply my-2 text-6xl text-amber-700; }
-main > header dl > div { @apply rounded-2xl bg-amber-50 p-2; }
-main .btn { @apply bg-amber-400 text-slate-900 transition active:scale-95; }
-main > p { @apply text-white; }
+nav { flex-wrap: wrap; justify-content: center; gap: .5rem; }
+nav a { background: #fff; color: #334155; border: 1px solid #e2e8f0; }
+nav a[aria-current=page] { background: #0369a1; color: #fff; }
+main > header, main > section, main > div:not(.fixed) { @apply rounded-3xl border border-slate-200 bg-white p-5 shadow-sm; }
+main > header { @apply border-t-8 border-t-orange-400 text-center; }
+main > header p.text-5xl { @apply my-2 text-6xl text-orange-600; }
+.ticker { width: calc(100% - 2rem); }
+.ticker span { display: inline-block; padding-left: 100%; animation: scroll 22s linear infinite; }
+.ticker:hover span { animation-play-state: paused; }
+@keyframes scroll { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .ticker span { animation: none; padding-left: 1rem; } }

@@ -52,7 +52,7 @@ export default function ShareCard({ name, day, streak, total, logged }: Props) {
   return (
     <section className="space-y-3">
       <div className="mx-auto max-w-sm">
-      <div ref={card} className="overflow-hidden rounded-3xl bg-gradient-to-b from-indigo-950 via-purple-900 to-rose-800 p-6 text-center text-white">
+      <div ref={card} className="overflow-hidden rounded-3xl bg-gradient-to-b from-sky-700 via-blue-700 to-indigo-800 p-6 text-center text-white">
         <p className="break-words font-bold text-amber-300">{name} is on a 365-day saving challenge</p>
         <h3 className="mt-1 text-4xl font-bold leading-tight">{hook}</h3>
         <p className="mt-2 text-rose-100">A gullak is a piggy bank. I put money aside daily and track it here.</p>

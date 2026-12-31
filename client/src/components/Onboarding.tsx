@@ -6,11 +6,13 @@ export default function Onboarding({ onStart }: { onStart: (d: AppData) => void 
   const [isNew, setNew] = useState(true);
   const [username, setName] = useState('');
   const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('');
   const [mode, setMode] = useState<Mode>('starter');
   const [error, setError] = useState('');
   const submit = async () => {
+    if (isNew && !email.includes('@')) return setError('Enter your email. It is used to reset your password.');
     try {
-      onStart(await api(isNew ? 'register' : 'login', { username, password, mode }));
+      onStart(await api(isNew ? 'register' : 'login', { username, password, mode, email: isNew ? email.trim() : undefined }));
     } catch (e) {
       setError((e as Error).message);
     }
@@ -22,6 +24,11 @@ export default function Onboarding({ onStart }: { onStart: (d: AppData) => void 
       <label className="block">Username
         <input className="field" autoCapitalize="none" maxLength={24} value={username} onChange={(e) => setName(e.target.value)} />
       </label>
+      {isNew && (
+        <label className="block">Email (for password reset)
+          <input className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        </label>
+      )}
       <label className="block">Password (8 or more characters)
         <input className="field" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
       </label>
@@ -34,6 +41,8 @@ export default function Onboarding({ onStart }: { onStart: (d: AppData) => void 
       <button className="btn-alt w-full" onClick={() => { setNew(!isNew); setError(''); }}>
         {isNew ? 'I already have an account' : 'Create a new account'}
       </button>
+      {isNew && <p className="text-sm text-slate-600">Your username and streak appear on the leaderboard. You can turn this off under Account.</p>}
+      {!isNew && <a href="#forgot" className="block text-center underline">Forgot password?</a>}
       <p className="text-red-700" aria-live="polite">{error}</p>
     </div>
   );
