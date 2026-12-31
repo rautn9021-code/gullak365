@@ -28,3 +28,43 @@ main > header p.text-5xl { @apply my-2 text-6xl text-orange-600; }
 .ticker:hover span { animation-play-state: paused; }
 @keyframes scroll { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .ticker span { animation: none; padding-left: 1rem; } }
+
+/* Festive cards, animated buttons, flying kites */
+body nav a { color: #075985; }
+body nav a[aria-current=page] { color: #fff; }
+
+main > header, main > section, main > div:not(.fixed) {
+  position: relative; overflow: hidden;
+  border: 2px solid #fdba74;
+  background: linear-gradient(150deg, #fffbeb, #ffedd5 55%, #fce7f3);
+  box-shadow: 0 14px 30px #0369a133;
+  animation: rise .6s ease-out both;
+}
+main > header::before, main > section::before, main > div:not(.fixed)::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 8px;
+  background: repeating-linear-gradient(90deg, #ec4899 0 24px, #facc15 24px 48px, #22c55e 48px 72px, #0ea5e9 72px 96px);
+}
+
+main .btn {
+  background: linear-gradient(100deg, #db2777, #7c3aed, #0369a1, #db2777);
+  background-size: 300% 100%;
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px #7c3aed55;
+  animation: flow 5s linear infinite;
+}
+main .btn:hover { transform: translateY(-3px) scale(1.02); }
+main .btn:active { transform: scale(.96); }
+main .btn-alt:hover { border-color: #db2777; transform: translateY(-2px); }
+
+body { animation: fly 7s ease-in-out infinite alternate; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes flow { to { background-position: 300% 0; } }
+@keyframes fly {
+  from { background-position: left 0 top 0, right 0 top 30px, 0 0; }
+  to { background-position: left 24px top 50px, right 30px top 0, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body, main > header, main > section, main > div:not(.fixed), main .btn { animation: none; }
+}
